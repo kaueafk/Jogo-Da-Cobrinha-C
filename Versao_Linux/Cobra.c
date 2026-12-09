@@ -1,7 +1,6 @@
 #include "Cobra.h"
 #include <stdlib.h>
 
-
 Cobra *criarCobra(int xInicial, int yInicial) {
   Cobra *c = (Cobra *)malloc(sizeof(Cobra));
   c->inicio = NULL;
@@ -46,6 +45,33 @@ void inserirFim(Cobra *c, int x, int y) {
     c->inicio = novo;
   }
   c->fim = novo;
+}
+
+void removerInicio(Cobra *c) {
+  if (c->inicio == NULL)
+    return;
+  No *temp = c->inicio;
+  c->inicio = c->inicio->prox;
+
+  if (c->inicio != NULL) {
+    c->inicio->ant = NULL;
+  } else {
+    c->fim = NULL;
+  }
+  free(temp);
+}
+
+void removerFim(Cobra *c) {
+  if (c->fim == NULL)
+    return;
+  No *temp = c->fim;
+  c->fim = c->fim->ant;
+
+  if (c->fim != NULL) {
+    c->fim->prox = NULL;
+  } else {
+    c->inicio = NULL;
+  }
 }
 
 int verificarColisao(Cobra *c, int x, int y) {

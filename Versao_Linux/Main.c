@@ -101,9 +101,12 @@ int main() {
   printf("\033[2J"); // Limpa a tela no Linux (substitui system("cls"))
 
   Cobra *cobra = criarCobra(LARGURA / 2, ALTURA / 2);
+  int macaX, macaY;
+  gerarPosicaoLivre(cobra, &macaX, &macaY);
 
   int pontos = 0;
   int gameOver = 0;
+  FrutaEspecial especial = {0, 0, 0, 0};
 
   while (!gameOver) {
     // leitura do teclado
@@ -112,10 +115,10 @@ int main() {
 
       if ((tecla == 'W' || tecla == 'w') && cobra->direcaoY != 1) {
         cobra->direcaoX = 0;
-        cobra->direcaoY = 1;
+        cobra->direcaoY = -1;
       } else if ((tecla == 'S' || tecla == 's') && cobra->direcaoY != -1) {
         cobra->direcaoX = 0;
-        cobra->direcaoY = -1;
+        cobra->direcaoY = 1;
       } else if ((tecla == 'D' || tecla == 'd') && cobra->direcaoX != 1) {
         cobra->direcaoX = 1;
         cobra->direcaoY = 0;
@@ -124,6 +127,39 @@ int main() {
         cobra->direcaoY = 0;
       }
     }
+
+    No *cabecaAtual = cobra->cabecaNoInicio ? cobra->inicio : cobra->fim;
+    int proxX = cabecaAtual->x + cobra->direcaoX;
+    int proxY = cabecaAtual->y + cobra->direcaoY;
+
+    if (proxX <= 0 || proxX >= LARGURA - 1 || proxY <= 0 ||
+        proxY >= ALTURA - 1 || verificarColisao(cobra, proxX, proxY)) {
+      gameOver = 1;
+      break;
+    }
+
+    if (cobra->cabecaNoInicio) {
+      inserirInicio(cobra, proxX, proxY);
+    } else {
+      inserirFim(cobra, proxX, proxY);
+    }
+
+    if (proxX == macaX && proxY == macaY) {
+      pontos += 10;
+      gerarPosicaoLivre(cobra, &macaX, &macaY);
+    } else {
+      if (cobra->cabecaNoInicio) {
+        removerFim(cobra);
+      } else {
+        removerInicio(cobra);
+      }
+    }
+
+    desenharTabuleiro(cobra, macaX, macaY, especial, pontos);
+    usleep(100000);
   }
+
+  printf("Game Over!");
+  liberarCobra(cobra);
   return 0;
 }
