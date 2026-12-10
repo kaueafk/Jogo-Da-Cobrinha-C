@@ -83,9 +83,8 @@ void desenharTabuleiro(Cobra *c, int macaX, int macaY, FrutaEspecial esp,
                        int pontos) {
   // sequencia ANSI para mover o cursosr para o tempo
   printf("\033[H");
-  printf("W: Subir - S: Descer \nA: Esquerda - D: Direita \nPontuacao: %d | "
-         "Cabeca: %s   \n",
-         pontos, c->cabecaNoInicio ? "INICIO" : "FIM");
+  printf("\nPontuacao: %d | Cabeca: %s   \n", pontos,
+         c->cabecaNoInicio ? "INICIO" : "FIM");
 
   No *cabeca = c->cabecaNoInicio ? c->inicio : c->fim;
   char linha[LARGURA + 1];
@@ -112,7 +111,8 @@ void desenharTabuleiro(Cobra *c, int macaX, int macaY, FrutaEspecial esp,
 }
 
 int main() {
-  printf("Aperte enter para iniciar\n");
+  printf("\nW: Subir - S: Descer \nA: Esquerda - D: Direita\n \nAperte enter "
+         "para iniciar");
   char tStart = getchar();
   if (tStart == '\n') {
     srand(time(NULL));
