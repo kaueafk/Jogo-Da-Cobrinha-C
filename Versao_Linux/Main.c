@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <termios.h>
+#include <time.h>
 #include <unistd.h>
 
 #define LARGURA 60
@@ -83,7 +84,7 @@ void desenharTabuleiro(Cobra *c, int macaX, int macaY, FrutaEspecial esp,
   // sequencia ANSI para mover o cursosr para o tempo
   printf("\033[H");
   printf("W: Subir - S: Descer \nA: Esquerda - D: Direita \nPontuacao: %d | "
-         "Cabeca: %s\n",
+         "Cabeca: %s   \n",
          pontos, c->cabecaNoInicio ? "INICIO" : "FIM");
 
   No *cabeca = c->cabecaNoInicio ? c->inicio : c->fim;
@@ -95,7 +96,7 @@ void desenharTabuleiro(Cobra *c, int macaX, int macaY, FrutaEspecial esp,
       if (y == 0 || y == ALTURA - 1 || x == 0 || x == LARGURA - 1) {
         linha[x] = '#'; // borda do jogo
       } else if (x == cabeca->x && y == cabeca->y) {
-        linha[x] = '0'; // cabeca ativa
+        linha[x] = 'O'; // cabeca ativa
       } else if (verificarColisao(c, x, y)) {
         linha[x] = 'o'; // corpo
       } else if (x == macaX && y == macaY) {
@@ -114,6 +115,7 @@ int main() {
   printf("Aperte enter para iniciar\n");
   char tStart = getchar();
   if (tStart == '\n') {
+    srand(time(NULL));
     configurarTerminal();
     printf("\033[2J"); // Limpa a tela no Linux (substitui system("cls"))
 
@@ -193,8 +195,10 @@ int main() {
       usleep(100000);
     }
 
-    printf("Game Over!");
+    printf("Game Over! \nPontuação final: %d\n", pontos);
     liberarCobra(cobra);
+    return 0;
+  } else {
     return 0;
   }
 }
